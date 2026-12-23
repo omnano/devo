@@ -76,6 +76,12 @@ export default function LookbookSection({
                   src={product.image}
                   alt={product.name}
                   className="look-piece-thumb"
+                  onError={(e) => {
+                    if (!e.currentTarget.dataset.retried) {
+                      e.currentTarget.dataset.retried = '1';
+                      e.currentTarget.src = `${product.image}?retry=1`;
+                    }
+                  }}
                 />
                 <div style={{ flex: 1 }}>
                   <div

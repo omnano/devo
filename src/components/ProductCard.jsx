@@ -29,6 +29,12 @@ export default function ProductCard({
           alt={product.name}
           loading="lazy"
           onClick={() => onOpenDetail(product, selectedColorIdx)}
+          onError={(e) => {
+            if (!e.currentTarget.dataset.retried) {
+              e.currentTarget.dataset.retried = '1';
+              e.currentTarget.src = `${product.image}?retry=1`;
+            }
+          }}
         />
 
         {product.stock <= 0 ? (
