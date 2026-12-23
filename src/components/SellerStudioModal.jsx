@@ -134,8 +134,7 @@ export default function SellerStudioModal({
   return (
     <div className="backdrop" onClick={onClose}>
       <div
-        className="modal-card dark-modal"
-        style={{ padding: '28px 30px' }}
+        className="modal-card dark-modal seller-modal-card"
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"

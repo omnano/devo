@@ -1,9 +1,10 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { Search, Check } from 'lucide-react';
+import { Search, Check, ShoppingBag, ArrowRight } from 'lucide-react';
 import {
   INITIAL_PRODUCTS,
   INITIAL_ORDERS,
   CATEGORIES,
+  formatPrice,
 } from './data/products';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -274,6 +275,9 @@ export default function App() {
   };
 
   const cartCount = cart.reduce((sum, item) => sum + item.qty, 0);
+  const cartSubtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+  const anyOverlayOpen =
+    Boolean(detailState) || isCartOpen || Boolean(checkoutTotals) || isSellerOpen || isTrackerOpen;
 
   return (
     <div>
@@ -605,6 +609,64 @@ export default function App() {
         initialOrderId={trackerOrderId}
         currency={currency}
       />
+
+      {/* Mobile Sticky Bottom Checkout Bar */}
+      {cartCount > 0 && !anyOverlayOpen && (
+        <div className="mobile-sticky-bag">
+          <div>
+            <div style={{ fontSize: 11, color: '#a3a3a8', fontFamily: 'var(--font-mono)' }}>
+              {cartCount} {cartCount === 1 ? 'ITEM' : 'ITEMS'} IN BAG
+            </div>
+            <div style={{ fontSize: 15, fontWeight: 700, fontFamily: 'var(--font-heading)' }}>
+              {formatPrice(cartSubtotal, currency)}
+            </div>
+          </div>
+          <div style={{ display: 'flex', gap: 8 }}>
+            <button
+              type="button"
+              onClick={() => setIsCartOpen(true)}
+              style={{
+                padding: '10px 14px',
+                borderRadius: 999,
+                border: '1px solid rgba(255,255,255,0.24)',
+                fontSize: 12,
+                fontWeight: 600,
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 6,
+              }}
+            >
+              <ShoppingBag size={14} /> Bag
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                const shipping = cartSubtotal >= gatewayConfig.codFreeThreshold ? 0 : 199;
+                setPreferredPayTab(null);
+                setCheckoutTotals({
+                  subtotal: cartSubtotal,
+                  discount: 0,
+                  shipping,
+                  total: cartSubtotal + shipping,
+                });
+              }}
+              style={{
+                padding: '10px 16px',
+                borderRadius: 999,
+                background: '#ffffff',
+                color: '#111111',
+                fontSize: 12,
+                fontWeight: 700,
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 6,
+              }}
+            >
+              Checkout <ArrowRight size={14} />
+            </button>
+          </div>
+        </div>
+      )}
 
       {toast && (
         <div className="toast" role="status">

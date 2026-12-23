@@ -108,23 +108,23 @@ export default function ProductModal({
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 290px), 1fr))',
           }}
         >
-          <div style={{ background: '#eceae4', minHeight: 420 }}>
+          <div style={{ background: '#f5f5f5', minHeight: 300 }}>
             <img
               src={product.image}
               alt={product.name}
               style={{
                 width: '100%',
                 height: '100%',
-                maxHeight: 650,
+                maxHeight: 580,
                 objectFit: 'cover',
               }}
             />
           </div>
 
-          <div style={{ padding: '28px 30px 32px', display: 'flex', flexDirection: 'column', gap: 15 }}>
+          <div className="product-modal-body">
             <div>
               <div
                 style={{

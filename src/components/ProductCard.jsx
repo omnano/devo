@@ -115,6 +115,16 @@ export default function ProductCard({
             ))}
           </div>
         </div>
+
+        {product.stock > 0 && (
+          <button
+            type="button"
+            className="mobile-quick-buy-btn"
+            onClick={() => onOpenDetail(product, selectedColorIdx)}
+          >
+            Select Size · Buy
+          </button>
+        )}
       </div>
     </article>
   );

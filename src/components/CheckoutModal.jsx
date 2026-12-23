@@ -284,11 +284,11 @@ export default function CheckoutModal({
 
   const inputStyle = {
     width: '100%',
-    padding: '10px 13px',
+    padding: '11px 13px',
     borderRadius: 8,
     border: '1px solid rgba(17,17,17,0.18)',
     background: '#fff',
-    fontSize: 13,
+    fontSize: 16,
     outline: 'none',
   };
 
@@ -298,8 +298,7 @@ export default function CheckoutModal({
   return (
     <div className="backdrop" onClick={onClose}>
       <div
-        className="modal-card"
-        style={{ maxWidth: 840, padding: '28px 30px' }}
+        className="modal-card checkout-modal-card"
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
@@ -693,7 +692,7 @@ export default function CheckoutModal({
             ) : (
               <form onSubmit={handlePaymentSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 15 }}>
                 {/* Enabled Payment Tabs */}
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(135px, 1fr))', gap: 8 }}>
+                <div className="checkout-pay-grid">
                   {[
                     { id: 'upi', label: 'UPI Instant', badge: gatewayConfig.upiDiscountPct ? `${gatewayConfig.upiDiscountPct}% OFF` : '0 Fee', icon: Smartphone },
                     { id: 'card', label: 'Cards / EMI', badge: 'RuPay/Visa', icon: CreditCard },
